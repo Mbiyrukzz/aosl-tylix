@@ -27,7 +27,7 @@ npx tylix migrate
 npx tylix db:seed          # sample data, local only (see below)
 npm run dev                # http://localhost:3000
 npx tylix schedule:work    # reminders and SLA escalation (separate process)
-npm test                   # access-rule tests (read-only, needs the seed)
+npm test                   # access and privacy tests (needs the seed; cleans up after itself)
 npm run build              # typecheck + production CSS
 ```
 
@@ -46,6 +46,8 @@ Besides the standard Tylix settings in `.env.example`:
 | `MPESA_PAYBILL` | Paybill shown on invoices; the account number is the invoice number. Leave empty to hide the M-Pesa box |
 | `MAIL_DRIVER` etc. | `log` in development; set SMTP or an API driver in production so notices are delivered |
 | `SMS_DRIVER` | `log` prints texts to the console; `ashmif` sends through Ashmif SMS (`ASHMIF_SMS_URL`, `ASHMIF_SMS_TOKEN`, `ASHMIF_SMS_SENDER_ID`). See below |
+| `UPLOADS_DIR` | Private documents: ticket attachments and CVs (default `storage/uploads`). Keep it between deploys, back it up, and never put it inside `public/` |
+| `RETENTION_*_DAYS` | How long email copies (90), enquiries (730) and job applications (365) are kept. `0` keeps them. See below |
 | `SUPPORT_SMS` | On-call phones (comma separated) texted about new tickets, client replies on unassigned tickets and SLA breaches |
 | `HUB_URL`, `HUB_API_KEY` | Ashmif Hub: heartbeat every minute, user and company counts every ten minutes (`app/services/hub.ts`). Off while either is empty |
 
@@ -67,6 +69,20 @@ Settings get texts (off by default). Numbers are normalised to `2547…`.
 The app always runs in UTC (`tylix.config.ts`): the MySQL adapter stores UTC
 text and mysql2 would otherwise read it in the server's zone, shifting every
 date by three hours on an EAT server.
+
+### Personal data
+
+- **Documents** are served at `/uploads/files/…` only to staff, the uploader
+  and the company whose ticket they're on (`app/routes/privacy.ts`). At start,
+  files still in `public/uploads/files` are moved to `UPLOADS_DIR`.
+- **Terms**: `TERMS_VERSION` in `app/services/legal.ts` is saved with the date
+  when someone accepts. Change it and every client is asked again.
+- **Email log**: tokens in links are removed before a row is saved
+  (`app/services/mailPrivacy.ts`).
+- **Deletion**: `schedule:work` deletes old data at 04:00 EAT
+  (`app/services/retention.ts`). `/privacy` states the same limits.
+- **Settings → Your data**: download a copy, or close the account.
+- `docs/privacy/`: the breach plan and the ODPC registration checklist.
 
 ## What clients get
 
@@ -106,7 +122,7 @@ app/routes/admin.ts      console API; staffOnly / adminOnly on every route
 app/services/portal.ts   access guards, SLA, notifications, branded mail
 app/services/tickets.ts  create / reply / present tickets
 app/services/billing.ts  line items, totals, numbering (INV/QUO/RCT-YYYY-0001)
-app/services/files.ts    document uploads with real file-signature checks
+app/services/files.ts    private document uploads, signature checks, who may open them
 app/schedule.ts          SLA breach escalation, renewal and overdue reminders
 app/capabilities/        Auth, Theme, Catalog (product copy), Live (counters, toasts), Fmt
 app/pages/               public pages; portal/ and admin/ have their own layouts

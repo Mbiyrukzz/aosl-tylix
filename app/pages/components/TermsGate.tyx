@@ -1,0 +1,47 @@
+component TermsGate
+
+// Asks a signed-in client to accept the terms when there is no record that
+// they accepted the current version: invited teammates, accounts from before
+// this was recorded, and everyone after TERMS_VERSION changes
+// (app/services/legal.ts).
+
+uses
+  Auth
+  Live
+
+state
+  agreed: false
+  saving: false
+  error: ""
+
+action
+  async accept() {
+    this.error = ""
+    if not this.agreed {
+      this.error = "Tick the box to accept the terms."
+      return null
+    }
+    this.saving = true
+    const r = await useApi("/api/account/accept-terms", { method: "POST", body: { terms: true } })
+    this.saving = false
+    if r.ok {
+      await Auth.refresh()
+    } else {
+      this.error = Live.errorOf(r, "Couldn't save. Try again.")
+    }
+  }
+
+template
+<div>
+{{#if Auth.user?.terms_due}}
+  <div class="tx-modal-scrim">
+    <form class="tx-modal p-6 sm:p-7" role="dialog" aria-modal="true" aria-labelledby="terms-gate-title" onsubmit.prevent="{{ accept() }}">
+      <h2 id="terms-gate-title" class="text-lg font-bold tracking-tight">Please review our terms</h2>
+      <p class="mt-2 text-sm text-soft leading-relaxed">You need to accept the terms of service to use the portal. The privacy policy explains how we handle your data.</p>
+{{#if error}}<div class="tx-alert tx-alert-error mt-4" role="alert"><p>{{ error }}</p></div>{{/if}}
+      <label class="flex items-start gap-2 text-sm text-soft mt-5"><input type="checkbox" class="tx-check mt-0.5" bind:checked="{{ agreed }}" /> <span>I agree to the <a href="/terms" target="_blank" rel="noopener" class="tx-link">terms of service</a> and have read the <a href="/privacy" target="_blank" rel="noopener" class="tx-link">privacy policy</a>.</span></label>
+      <div class="flex justify-end gap-2 mt-6"><button type="button" class="tx-btn tx-btn-ghost" onclick="{{ Auth.logout() }}">Sign out</button><button type="submit" class="tx-btn tx-btn-primary" disabled="{{ saving }}">{{ saving ? "Saving…" : "Accept and continue" }}</button></div>
+    </form>
+  </div>
+{{/if}}
+</div>

@@ -30,5 +30,6 @@ template
     </div>
     <SupportLauncher />
     <CommandPalette area="portal" />
+    <TermsGate />
     <Toast />
   </div>

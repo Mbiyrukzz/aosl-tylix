@@ -4,6 +4,7 @@ title "Privacy policy · Ashmif Office Solutions"
 
 // This describes what the app really does. When you add a field, cookie,
 // analytics tool or outside service, update it here and change `updated`.
+// The time limits under "retention" are applied by app/services/retention.ts.
 
 state
   updated: "23 December 2026"
@@ -26,8 +27,8 @@ state
         { term: "Support and projects", text: "tickets, messages, attachments, ratings and project updates." },
         { term: "Enquiries", text: "what you enter in the contact form: name, email address, message and, if you add them, phone number and company." },
         { term: "Job applications", text: "your name, email address, CV and, if you add them, phone number, portfolio link and cover letter." },
-        { term: "Security and technical data", text: "for each sign-in, the IP address, browser or device type, and time of last use. We also use IP addresses to limit repeated attempts, and keep technical logs to find faults." },
-        { term: "Messages we send", text: "a record of the emails our system sends you, including their content." }
+        { term: "Security and technical data", text: "for each sign-in, the IP address, browser or device type, and time of last use. We also record which version of our terms you accepted, and when. We also use IP addresses to limit repeated attempts, and keep technical logs to find faults." },
+        { term: "Messages we send", text: "a record of the emails our system sends you, including their content but without password or verification links." }
       ],
       after: ["Most of this comes from you. A teammate may give us your name, email address and job title when they invite you, and our staff may add details from their dealings with you. If you leave out a required field, we cannot create the account or handle the request."]
     },
@@ -74,15 +75,17 @@ state
       list: [
         { term: "Accounts, tickets and projects", text: "while your company is a client, and afterwards for as long as we may need them to deal with questions or claims." },
         { term: "Invoices and payment records", text: "for the period that tax and accounting law requires." },
-        { term: "Enquiries and job applications", text: "until we have dealt with them, and for a reasonable time afterwards in case of follow-up or a suitable role." }
+        { term: "Enquiries and job applications", text: "enquiries are deleted 24 months after their last update. Applications and CVs are deleted 12 months after their last update, unless we hire you." },
+        { term: "Email records", text: "copies of the emails our system sends are deleted after 90 days." },
+        { term: "Sign-in records", text: "removed when you sign out, or shortly after the session expires." }
       ],
-      after: ["You can ask us to delete your data sooner. We will do so unless we have a legal reason to keep it, and will tell you if that is the case."]
+      after: ["You can close your account in Settings. This removes your profile and sign-in details, while tickets and messages stay with your company under “Closed account”. You can also ask us to delete other data sooner. We will do so unless we have a legal reason to keep it, and will tell you if that is the case."]
     },
     {
       id: "security",
       title: "How we protect it",
       paras: [
-        "We hash passwords, limit repeated sign-in attempts and restrict portal records to the company they belong to. Uploaded files, including CVs and ticket attachments, have long random links, and anyone who has a file’s link can open it, so share those links with care. You can see your signed-in devices in Settings and sign them out.",
+        "We hash passwords, limit repeated sign-in attempts and restrict portal records to the company they belong to. Ticket attachments open only for signed-in people at that company and our staff, and CVs only for our staff. Profile photos can be opened by anyone who has the photo’s link. You can see your signed-in devices in Settings and sign them out.",
         "No system is completely secure. If a breach creates a real risk of harm to you, we will notify the Data Commissioner and you as the law requires."
       ]
     },
@@ -99,7 +102,7 @@ state
       ],
       after: [
         "Where we rely on your consent, you can withdraw it at any time. This does not affect what we did before.",
-        "You can change your profile and notification choices in Settings. For anything else, email hello@ashmif.com with the subject “Privacy request”. We may need to confirm who you are, and we will reply within the time the law allows.",
+        "In Settings you can change your profile and notification choices, download your data and close your account. For anything else, email hello@ashmif.com with the subject “Privacy request”. We may need to confirm who you are, and we will reply within the time the law allows.",
         "If you are not satisfied, you can complain to the Office of the Data Protection Commissioner at odpc.go.ke."
       ]
     },

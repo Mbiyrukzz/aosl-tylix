@@ -116,7 +116,7 @@ export async function routes(router: Router, { auth }: { auth: (handler: Handler
         auth(async (req, res) => {
             const limit = await uploadLimiter(String(req.user?.userId));
             if (!limit.allowed) return res.status(429).json({ error: "Too many uploads. Wait a few minutes." });
-            const stored = await storeDataUrl(req.body?.data, req.body?.name);
+            const stored = await storeDataUrl(req.body?.data, req.body?.name, { kind: "attachment", userId: Number(req.user!.userId) });
             if ("error" in stored) return res.status(422).json({ error: stored.error });
             return res.status(201).json(stored);
         }),
@@ -234,7 +234,7 @@ export async function routes(router: Router, { auth }: { auth: (handler: Handler
                 product: AREAS.includes(b.product) ? b.product : null,
                 priority: oneOf(b.priority, TICKET_PRIORITIES, "normal"),
                 source: "portal",
-                attachments: cleanAttachments(b.attachments),
+                attachments: await cleanAttachments(b.attachments, user),
             });
             return res.status(201).json({ id: ticket.id, ref: ticket.ref });
         }),
@@ -261,7 +261,7 @@ export async function routes(router: Router, { auth }: { auth: (handler: Handler
             if (t.status === "closed") return res.status(422).json({ error: "This ticket is closed. Reopen it to reply." });
             const body = text(req.body?.body, 8000);
             if (!body) return res.status(422).json({ errors: { body: ["Write a reply first."] } });
-            await addReply(t, user, body, false, cleanAttachments(req.body?.attachments));
+            await addReply(t, user, body, false, await cleanAttachments(req.body?.attachments, user));
             return res.status(201).json(await ticketThread((await Ticket.find(t.id)) as Row, false));
         }),
     );

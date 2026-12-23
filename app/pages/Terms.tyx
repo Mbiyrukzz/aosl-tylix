@@ -2,7 +2,9 @@ page Terms
 
 title "Terms of service · Ashmif Office Solutions"
 
-// Change `updated` whenever the wording changes.
+// Change `updated` whenever the wording changes. If the meaning changes too,
+// set TERMS_VERSION in app/services/legal.ts to the same date: every client
+// is then asked to accept the new version.
 
 state
   updated: "23 December 2026"
@@ -106,7 +108,7 @@ state
       id: "suspension",
       title: "Suspending or ending the service",
       paras: [
-        "You may stop using our services and ask us to close your account at any time.",
+        "You may stop using our services and close your account in Settings at any time. Closing your account does not cancel your company’s services or invoices.",
         "We may suspend or close an account that seriously or repeatedly breaks these terms, puts others at risk, or must be closed by law. We will give notice first where we reasonably can.",
         "Before a service ends, ask us for a copy of any data you need. Afterwards we handle remaining personal data as described in the privacy policy."
       ]

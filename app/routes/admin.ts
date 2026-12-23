@@ -488,7 +488,7 @@ export async function routes(router: Router, { auth }: { auth: (handler: Handler
             const body = text(req.body?.body, 8000);
             if (!body) return res.status(422).json({ error: "Write a reply first." });
             const internal = Boolean(req.body?.internal);
-            await addReply(t, me, body, internal, cleanAttachments(req.body?.attachments));
+            await addReply(t, me, body, internal, await cleanAttachments(req.body?.attachments, me));
             if (!t.assigned_to && !internal) await Ticket.update(t.id, { assigned_to: me.id });
             if (req.body?.resolve && !internal) {
                 await Ticket.update(t.id, { status: "resolved", resolved_at: nowIso() });

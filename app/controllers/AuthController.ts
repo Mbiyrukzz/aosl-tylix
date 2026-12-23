@@ -17,6 +17,7 @@ import { PasswordReset } from "../models/PasswordReset.js";
 import { OAuthAccount } from "../models/OAuthAccount.js";
 import { Company } from "../models/Company.js";
 import { notifyStaff } from "../services/portal.js";
+import { termsAccepted, termsDue } from "../services/legal.js";
 import {
     createAuth,
     modelAdapter,
@@ -202,6 +203,9 @@ export class AuthController {
         if (!result.valid) {
             return res.status(422).json({ errors: result.errors });
         }
+        if (req.body.terms !== true) {
+            return res.status(422).json({ errors: { terms: ["Please accept the terms to continue."] } });
+        }
 
         const email = normalizeEmail(req.body.email);
         const passwordErrors = await this.passwordProblems(req.body.password, { email, name: req.body.name });
@@ -240,6 +244,7 @@ export class AuthController {
             role: "client",
             company_id: company.id,
             phone: String(req.body.phone ?? "").trim().slice(0, 40) || null,
+            ...termsAccepted(),
         });
         notifyStaff({ kind: "signup", title: `New client sign-up: ${companyName}`, body: `${user.name} · ${email}`, url: `/admin/clients/${company.id}` }).catch(() => {});
 
@@ -360,6 +365,7 @@ export class AuthController {
             ...User.toSafeObject(user),
             company: company ? { id: company.id, name: company.name, tier: company.tier } : null,
             is_staff: user.role === "staff" || user.role === "admin",
+            terms_due: termsDue(user),
         });
     }
 
@@ -598,6 +604,8 @@ export class AuthController {
             });
             if (!user) return { error: "oauth_failed" };
             await User.markEmailVerified(user.id);
+            // The notice under the provider buttons says continuing accepts them.
+            await User.update(user.id, termsAccepted());
         }
 
         try {

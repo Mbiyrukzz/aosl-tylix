@@ -73,7 +73,7 @@ action
       return null
     }
     this.submitting = true
-    const r = await useApi("/api/register", { method: "POST", body: { name: this.name, company: this.company, phone: this.phone, email: this.email, password: this.password } })
+    const r = await useApi("/api/register", { method: "POST", body: { name: this.name, company: this.company, phone: this.phone, email: this.email, password: this.password, terms: this.agreed } })
     this.submitting = false
     if r.ok {
       this.registered = true

@@ -116,7 +116,7 @@ export async function routes(router: Router) {
         }
         if (Object.keys(errors).length) return res.status(422).json({ errors });
 
-        const stored = await storeDataUrl(b.cv, b.cv_name, [
+        const stored = await storeDataUrl(b.cv, b.cv_name, { kind: "cv", userId: null }, [
             "application/pdf",
             "application/msword",
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",

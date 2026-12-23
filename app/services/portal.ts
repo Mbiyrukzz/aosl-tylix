@@ -9,6 +9,7 @@ import { User } from "../models/User.js";
 import { Company } from "../models/Company.js";
 import { Notification } from "../models/Notification.js";
 import { NoticeMail, type NoticeData } from "../mail/NoticeMail.js";
+import "./mailPrivacy.js";
 import { sendSms, smsNumberFor, supportNumbers } from "./sms.js";
 
 export type Row = Record<string, any>;

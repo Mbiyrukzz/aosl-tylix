@@ -37,6 +37,27 @@ export interface ApiRoutes {
     response: unknown
     auth: true
   }
+  "POST /api/account/accept-terms": {
+    params: Record<string, never>
+    query: Record<string, string | number | boolean | undefined>
+    body: Record<string, unknown>
+    response: unknown
+    auth: true
+  }
+  "POST /api/account/close": {
+    params: Record<string, never>
+    query: Record<string, string | number | boolean | undefined>
+    body: Record<string, unknown>
+    response: unknown
+    auth: true
+  }
+  "GET /api/account/export": {
+    params: Record<string, never>
+    query: Record<string, string | number | boolean | undefined>
+    body: undefined
+    response: unknown
+    auth: true
+  }
   "POST /api/admin/announcements": {
     params: Record<string, never>
     query: Record<string, string | number | boolean | undefined>
@@ -723,12 +744,22 @@ export interface ApiRoutes {
     response: unknown
     auth: true
   }
+  "GET /uploads/files/:file": {
+    params: { file: string | number }
+    query: Record<string, string | number | boolean | undefined>
+    body: undefined
+    response: unknown
+    auth: true
+  }
 }
 
 export interface RouteClient {
   account: {
     index(options?: RouteOptions<ApiRoutes["GET /api/account"]['query']>): Promise<ApiResult<ApiRoutes["GET /api/account"]['response']>>
     update(body?: ApiRoutes["PUT /api/account"]['body'], options?: RouteOptions<ApiRoutes["PUT /api/account"]['query']>): Promise<ApiResult<ApiRoutes["PUT /api/account"]['response']>>
+    acceptTerms(body?: ApiRoutes["POST /api/account/accept-terms"]['body'], options?: RouteOptions<ApiRoutes["POST /api/account/accept-terms"]['query']>): Promise<ApiResult<ApiRoutes["POST /api/account/accept-terms"]['response']>>
+    close(body?: ApiRoutes["POST /api/account/close"]['body'], options?: RouteOptions<ApiRoutes["POST /api/account/close"]['query']>): Promise<ApiResult<ApiRoutes["POST /api/account/close"]['response']>>
+    export(options?: RouteOptions<ApiRoutes["GET /api/account/export"]['query']>): Promise<ApiResult<ApiRoutes["GET /api/account/export"]['response']>>
   }
   admin: {
     announcements: {
@@ -879,6 +910,7 @@ export interface RouteClient {
   uploads: {
     store(body?: ApiRoutes["POST /api/uploads"]['body'], options?: RouteOptions<ApiRoutes["POST /api/uploads"]['query']>): Promise<ApiResult<ApiRoutes["POST /api/uploads"]['response']>>
     file(body?: ApiRoutes["POST /api/uploads/file"]['body'], options?: RouteOptions<ApiRoutes["POST /api/uploads/file"]['query']>): Promise<ApiResult<ApiRoutes["POST /api/uploads/file"]['response']>>
+    files(params: ApiRoutes["GET /uploads/files/:file"]['params'], options?: RouteOptions<ApiRoutes["GET /uploads/files/:file"]['query']>): Promise<ApiResult<ApiRoutes["GET /uploads/files/:file"]['response']>>
   }
   /** Any route by "METHOD /path". */
   $request<K extends keyof ApiRoutes>(

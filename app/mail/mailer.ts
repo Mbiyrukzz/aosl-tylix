@@ -10,6 +10,7 @@
  */
 
 import type { MailConfig } from "@tylix/mail";
+import "../services/mailPrivacy.js";
 import { VerifyEmailMail } from "./VerifyEmailMail.js";
 import { ResetPasswordMail } from "./ResetPasswordMail.js";
 

@@ -6,6 +6,8 @@
  * - Every morning at 08:00 EAT: renewal reminders 30, 14, 7 and 1 days before
  *   a service renews (to the client's team and to staff), and overdue
  *   invoice reminders on the 1st, 7th and 14th day overdue.
+ * - Every night at 04:00 EAT: old personal data is deleted
+ *   (app/services/retention.ts).
  */
 import type { Scheduler } from "@tylix/core";
 import { Ticket } from "./models/Ticket.js";
@@ -15,6 +17,7 @@ import { Company } from "./models/Company.js";
 import { cache } from "@tylix/core";
 import { APP_URL, money, notifyCompany, notifyStaff, type Row } from "./services/portal.js";
 import { shortLink } from "./services/sms.js";
+import { deleteOldData } from "./services/retention.js";
 
 const RENEWAL_DAYS = [30, 14, 7, 1];
 const OVERDUE_DAYS = [1, 7, 14];
@@ -105,4 +108,5 @@ export async function schedule(scheduler: Scheduler) {
     scheduler.every("15m", escalateBreaches);
     // The app runs in UTC (see tylix.config.ts): 05:00 UTC is 08:00 in Nairobi.
     scheduler.daily("05:00", sendReminders);
+    scheduler.daily("01:00", async () => void (await deleteOldData()));
 }

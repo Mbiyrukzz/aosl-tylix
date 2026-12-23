@@ -46,6 +46,8 @@ export class User extends Model {
         "notify_email",
         "notify_sms",
         "last_seen_at",
+        "terms_version",
+        "terms_accepted_at",
     ];
 
     static async all(): Promise<UserAttributes[]> {
