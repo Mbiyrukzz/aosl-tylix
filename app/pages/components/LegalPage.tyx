@@ -11,7 +11,7 @@ props
   heading: string
   intro: string
   updated: string
-  sections: array
+  sections: any[]
   otherHref: string
   otherLabel: string
 
