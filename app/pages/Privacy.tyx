@@ -1,0 +1,119 @@
+page Privacy
+
+title "Privacy policy · Ashmif Office Solutions"
+
+// This describes what the app really does. When you add a field, cookie,
+// analytics tool or outside service, update it here and change `updated`.
+
+state
+  updated: "23 December 2026"
+  sections: [
+    {
+      id: "who-we-are",
+      title: "Who we are",
+      paras: [
+        "Ashmif Office Solutions, based in Mombasa, Kenya, decides how the personal data described here is used. This policy covers this website, the client portal and our dealings with clients, enquirers and job applicants.",
+        "Our products on other websites may have their own privacy policies. When a client uses our products to handle data about its own employees, students, patients, tenants or customers, that client decides how the data is used and we process it for them. If your data was put there by an organisation, please contact that organisation first."
+      ]
+    },
+    {
+      id: "what-we-collect",
+      title: "What we collect",
+      list: [
+        { term: "Account", text: "your name, email address, company and password, and optionally your phone number, job title and photo. Your password is stored only in hashed form." },
+        { term: "Google or GitHub sign-in", text: "your name, verified email address and account identifier from that provider. We never receive your password for it." },
+        { term: "Company and billing", text: "company contact details, address, KRA PIN, industry, services, quotations, invoices, and payment references such as M-Pesa codes. We do not ask for your M-Pesa PIN or card details." },
+        { term: "Support and projects", text: "tickets, messages, attachments, ratings and project updates." },
+        { term: "Enquiries", text: "what you enter in the contact form: name, email address, message and, if you add them, phone number and company." },
+        { term: "Job applications", text: "your name, email address, CV and, if you add them, phone number, portfolio link and cover letter." },
+        { term: "Security and technical data", text: "for each sign-in, the IP address, browser or device type, and time of last use. We also use IP addresses to limit repeated attempts, and keep technical logs to find faults." },
+        { term: "Messages we send", text: "a record of the emails our system sends you, including their content." }
+      ],
+      after: ["Most of this comes from you. A teammate may give us your name, email address and job title when they invite you, and our staff may add details from their dealings with you. If you leave out a required field, we cannot create the account or handle the request."]
+    },
+    {
+      id: "why-we-use-it",
+      title: "Why we use it",
+      list: [
+        { term: "To provide our services", text: "run your account, answer tickets, deliver projects, and send invoices, receipts and service notices. We need this to carry out our agreement with you." },
+        { term: "To answer you", text: "reply to enquiries and consider job applications, at your request." },
+        { term: "To keep things secure and working", text: "prevent abuse, investigate faults and understand overall usage. This is in our legitimate interests and yours." },
+        { term: "To meet legal duties", text: "keep tax and accounting records and respond to lawful requests." },
+        { term: "To send optional texts", text: "SMS updates are sent to account holders only with their consent. They are off until you turn them on, and you can turn them off in Settings." }
+      ],
+      after: ["We do not sell personal data, show third-party advertising, or make decisions with legal or similarly significant effects by automated means alone."]
+    },
+    {
+      id: "sharing",
+      title: "Who we share it with",
+      list: [
+        { term: "Your company", text: "people in your company’s portal can see its team list, tickets, projects, services and billing." },
+        { term: "Our providers", text: "companies that host our systems and deliver our email, and the mobile networks that deliver texts sent through Ashmif SMS. They receive what they need to do that work." },
+        { term: "Google and GitHub", text: "only if you choose to sign in with them." },
+        { term: "WhatsApp", text: "only if you choose to contact us there. Its own privacy policy then applies." },
+        { term: "Ashmif Group systems", text: "total numbers of users and companies, without names or contact details." },
+        { term: "Authorities and advisers", text: "where the law requires it, or where we need to establish or defend a legal claim." }
+      ],
+      after: ["Some of these providers may process data outside Kenya. When they do, we rely on the safeguards or other grounds that Kenyan data protection law allows."]
+    },
+    {
+      id: "cookies",
+      title: "Cookies and browser storage",
+      paras: ["We use only what the site needs to work. We have no advertising or analytics cookies."],
+      list: [
+        { term: "Sign-in cookies", text: "keep you signed in. A session ends when you sign out, after 14 days without use, or after 30 days if it is not renewed. If you untick “Keep me signed in”, the cookies go when your browser session ends." },
+        { term: "Google or GitHub sign-in cookie", text: "a temporary cookie that protects the sign-in while it is in progress." },
+        { term: "Browser storage", text: "remembers your light or dark theme and whether you dismissed the install prompt. The installable app also stores files on your device so that it can load and show an offline page." }
+      ],
+      after: ["You can clear these in your browser settings. If you block the sign-in cookies, you will not be able to use the portal."]
+    },
+    {
+      id: "retention",
+      title: "How long we keep it",
+      paras: ["We keep personal data only for as long as we need it for the purposes above. How long depends on what it is:"],
+      list: [
+        { term: "Accounts, tickets and projects", text: "while your company is a client, and afterwards for as long as we may need them to deal with questions or claims." },
+        { term: "Invoices and payment records", text: "for the period that tax and accounting law requires." },
+        { term: "Enquiries and job applications", text: "until we have dealt with them, and for a reasonable time afterwards in case of follow-up or a suitable role." }
+      ],
+      after: ["You can ask us to delete your data sooner. We will do so unless we have a legal reason to keep it, and will tell you if that is the case."]
+    },
+    {
+      id: "security",
+      title: "How we protect it",
+      paras: [
+        "We hash passwords, limit repeated sign-in attempts and restrict portal records to the company they belong to. Uploaded files, including CVs and ticket attachments, have long random links, and anyone who has a file’s link can open it, so share those links with care. You can see your signed-in devices in Settings and sign them out.",
+        "No system is completely secure. If a breach creates a real risk of harm to you, we will notify the Data Commissioner and you as the law requires."
+      ]
+    },
+    {
+      id: "your-rights",
+      title: "Your rights",
+      paras: ["Under Kenya’s Data Protection Act, 2019, you can ask us to:"],
+      list: [
+        { term: "", text: "tell you how your data is used and give you a copy of it;" },
+        { term: "", text: "correct data that is wrong or misleading;" },
+        { term: "", text: "delete data that we no longer have a right to keep;" },
+        { term: "", text: "stop or restrict some uses of it, including direct marketing;" },
+        { term: "", text: "give you your data in a format you can move elsewhere." }
+      ],
+      after: [
+        "Where we rely on your consent, you can withdraw it at any time. This does not affect what we did before.",
+        "You can change your profile and notification choices in Settings. For anything else, email hello@ashmif.com with the subject “Privacy request”. We may need to confirm who you are, and we will reply within the time the law allows.",
+        "If you are not satisfied, you can complain to the Office of the Data Protection Commissioner at odpc.go.ke."
+      ]
+    },
+    {
+      id: "children",
+      title: "Children",
+      paras: ["This website and the client portal are for businesses and organisations, not for children. If you think a child has given us personal data here, tell us and we will delete it."]
+    },
+    {
+      id: "changes",
+      title: "Changes to this policy",
+      paras: ["We will update this page when our practices change, and change the date at the top. If a change significantly affects you, we will tell account holders by email or in the portal."]
+    }
+  ]
+
+template
+  <LegalPage heading="Privacy policy" intro="What personal data we collect, why we need it, who sees it and the choices you have." updated="{{ updated }}" sections="{{ sections }}" otherHref="/terms" otherLabel="Read the terms of service" />

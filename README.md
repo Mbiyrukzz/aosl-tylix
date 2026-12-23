@@ -5,7 +5,7 @@ serves three areas:
 
 | Area | URL | Who |
 | --- | --- | --- |
-| Public website | `/`, `/products`, `/products/:slug`, `/services`, `/status`, `/careers`, `/contact` | Everyone |
+| Public website | `/`, `/products`, `/products/:slug`, `/services`, `/status`, `/careers`, `/contact`, `/terms`, `/privacy` | Everyone |
 | Client portal | `/portal/*` | Client users (each belongs to a company) |
 | Staff console | `/admin/*` | Staff and administrators |
 

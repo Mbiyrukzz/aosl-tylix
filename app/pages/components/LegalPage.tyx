@@ -1,0 +1,64 @@
+component LegalPage
+
+import { IconMail } from "tylix-icons"
+
+// Shared frame for /terms and /privacy: heading, "on this page" list and
+// numbered sections. A section is { id, title, paras, list, after }; paras
+// and after are paragraphs, list is an array of { term, text } (term may be
+// empty).
+
+props
+  heading: string
+  intro: string
+  updated: string
+  sections: array
+  otherHref: string
+  otherLabel: string
+
+template
+<div class="tx-container py-14 sm:py-20">
+  <header class="max-w-3xl">
+    <p class="tx-eyebrow mb-5">Legal</p>
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-balance">{{ heading }}</h1>
+    <p class="mt-5 text-lg text-soft leading-relaxed">{{ intro }}</p>
+    <p class="mt-5 text-sm text-muted">Last updated {{ updated }} · <a href="{{ otherHref }}" class="tx-link">{{ otherLabel }}</a></p>
+  </header>
+
+  <div class="mt-12 grid gap-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+    <nav class="no-print self-start lg:sticky lg:top-24" aria-label="On this page">
+      <p class="tx-kicker mb-3">On this page</p>
+      <ol class="list-none p-0 m-0 space-y-2 text-sm">
+{{#each s, i in sections}}
+        <li><a href="{{ '#' + s.id }}" class="text-soft hover:text-ink no-underline">{{ i + 1 }}. {{ s.title }}</a></li>
+{{/each}}
+      </ol>
+    </nav>
+
+    <div class="min-w-0 max-w-3xl">
+{{#each s, i in sections}}
+      <section id="{{ s.id }}" class="scroll-mt-24 pb-10 mb-10 border-b border-line">
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight">{{ i + 1 }}. {{ s.title }}</h2>
+{{#each p in (s.paras ?? [])}}
+        <p class="mt-4 text-soft leading-relaxed">{{ p }}</p>
+{{/each}}
+{{#if s.list}}
+        <ul class="mt-4 space-y-2.5 pl-5 list-disc text-soft leading-relaxed">
+{{#each item in s.list}}
+          <li>{{#if item.term}}<strong class="text-ink font-semibold">{{ item.term }}:</strong> {{/if}}{{ item.text }}</li>
+{{/each}}
+        </ul>
+{{/if}}
+{{#each p in (s.after ?? [])}}
+        <p class="mt-4 text-soft leading-relaxed">{{ p }}</p>
+{{/each}}
+      </section>
+{{/each}}
+
+      <div class="tx-panel p-6">
+        <p class="font-semibold">Questions about this page?</p>
+        <p class="mt-1 text-sm text-muted">Email or call us. A person will answer.</p>
+        <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm"><a href="mailto:hello@ashmif.com" class="tx-link inline-flex items-center gap-2"><IconMail class="w-4 h-4" /> hello@ashmif.com</a> <a href="tel:+254758839829" class="tx-link">+254 758 839 829</a></p>
+      </div>
+    </div>
+  </div>
+</div>

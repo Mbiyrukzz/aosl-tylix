@@ -140,7 +140,7 @@ template
         </div>
 {{/if}}
       </div>
-      <label class="flex items-start gap-2 text-sm text-soft mb-6"><input type="checkbox" class="tx-check mt-0.5" bind:checked="{{ agreed }}" /> <span>I agree to Ashmif's terms of service and privacy policy.</span></label>
+      <label class="flex items-start gap-2 text-sm text-soft mb-6"><input type="checkbox" class="tx-check mt-0.5" bind:checked="{{ agreed }}" /> <span>I agree to the <a href="/terms" target="_blank" rel="noopener" class="tx-link">terms of service</a> and have read the <a href="/privacy" target="_blank" rel="noopener" class="tx-link">privacy policy</a>.</span></label>
       <button type="submit" class="tx-btn tx-btn-primary tx-btn-block tx-btn-lg" disabled="{{ submitting }}">
 {{#if submitting}}<span class="tx-spinner"></span> Creating account…{{#else}}Create account <IconArrowRight />{{/if}}
       </button>

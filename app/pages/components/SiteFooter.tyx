@@ -87,6 +87,8 @@ template
       <div class="mt-12 pt-6 border-t border-line flex flex-col sm:flex-row gap-3 justify-between text-xs text-muted">
         <p>© {{ year }} Ashmif Office Solutions. Part of Ashmif Group.</p>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href="/terms" class="text-muted hover:text-ink no-underline">Terms</a>
+          <a href="/privacy" class="text-muted hover:text-ink no-underline">Privacy</a>
           <a href="https://tylix.dev" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-muted hover:text-ink hover:border-line-strong no-underline"><span class="tylix-mark w-4 text-[#3563ff]"></span> Built with Tylix</a>
           <a href="https://flux.tylix.dev" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-muted hover:text-ink hover:border-line-strong no-underline"><img src="/brand/flux-mark.svg" alt="" class="w-4 h-4 rounded" /> Deployed on Flux</a>
           <a href="/status" class="inline-flex items-center gap-2 text-muted hover:text-ink no-underline"><span class="tx-live text-mint"></span> System status</a>

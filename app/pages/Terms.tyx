@@ -1,0 +1,136 @@
+page Terms
+
+title "Terms of service · Ashmif Office Solutions"
+
+// Change `updated` whenever the wording changes.
+
+state
+  updated: "23 December 2026"
+  sections: [
+    {
+      id: "agreement",
+      title: "About these terms",
+      paras: [
+        "These terms are an agreement between you and Ashmif Office Solutions (“Ashmif”, “we”, “us”), based in Mombasa, Kenya. They cover this website, the client portal, and the software, hosting, email, support and development services we provide.",
+        "By creating an account or using our services you accept these terms. If you do so for a company or organisation, you confirm that you are allowed to accept them on its behalf, and “you” then means that organisation too."
+      ]
+    },
+    {
+      id: "other-documents",
+      title: "Quotations and product terms",
+      paras: [
+        "A quotation, invoice or signed contract may set out the scope, price and dates for particular work. If it conflicts with these terms, the quotation, invoice or contract applies to that work.",
+        "Some of our products run on their own websites and may have their own terms. Where they do, those terms apply to your use of that product. Open-source software, including Tylix, is covered by its own licence."
+      ]
+    },
+    {
+      id: "accounts",
+      title: "Your account",
+      list: [
+        { term: "", text: "Give us accurate details and keep them up to date." },
+        { term: "", text: "Keep your password private, and tell us promptly if you think someone else has used your account." },
+        { term: "", text: "You can invite teammates to your company’s portal. They can see its tickets, projects, services and billing, so invite only people who should." },
+        { term: "", text: "You are responsible for what is done through your company’s accounts, unless it results from our own failure to keep the service secure." }
+      ]
+    },
+    {
+      id: "acceptable-use",
+      title: "Acceptable use",
+      paras: ["You must not use our services to:"],
+      list: [
+        { term: "", text: "break the law or infringe someone else’s rights;" },
+        { term: "", text: "send spam, scams or misleading messages, or impersonate another person or business;" },
+        { term: "", text: "upload malware, or files you have no right to share;" },
+        { term: "", text: "get into accounts, data or systems that are not yours, or test our security without our written permission;" },
+        { term: "", text: "overload or disrupt the services, or stop other people from using them." }
+      ],
+      after: ["If you send bulk SMS, you must have a lawful basis to contact each recipient, respect opt-out requests, and use only Sender IDs that you are entitled to use."]
+    },
+    {
+      id: "payment",
+      title: "Prices and payment",
+      list: [
+        { term: "Prices", text: "The price is the one on your quotation, invoice or the product’s own pricing page. Any VAT is shown on the invoice." },
+        { term: "Paying", text: "Pay by the due date on the invoice, using the payment details we give you. When you send a payment notice in the portal, we check it before we issue a receipt." },
+        { term: "Late payment", text: "If an invoice is overdue we will remind you. If it stays unpaid, we may suspend the service it relates to after giving you reasonable notice." },
+        { term: "Disputes", text: "If you think an invoice is wrong, tell us before the due date where you can, so that we can put it right." }
+      ]
+    },
+    {
+      id: "renewal",
+      title: "Renewals and cancellation",
+      paras: [
+        "The portal shows each service’s renewal date and whether it renews automatically. We send reminders before a renewal date. A service that does not renew automatically may stop if you do not renew it.",
+        "You can ask to cancel a service from the Services page in the portal, or by email. Cancelling stops future renewals. It does not cancel amounts already due, and fees already paid are refunded only where we have agreed to it or the law requires it."
+      ]
+    },
+    {
+      id: "support",
+      title: "Support and availability",
+      paras: [
+        "Tickets show a target time for our first response, based on your support plan and the ticket’s priority. This is a target for replying, not a promise that the issue will be fixed in that time.",
+        "We work to keep our services available, but we do not promise that they will never be interrupted. We post incidents and maintenance on the System status page."
+      ]
+    },
+    {
+      id: "projects",
+      title: "Custom projects",
+      paras: [
+        "The agreed quotation or contract sets the scope of a project. Changes to the scope may change the price and the delivery date, and we will agree these with you before doing the extra work.",
+        "We rely on you for timely feedback, content and access to systems. Delays in these can move the delivery date."
+      ]
+    },
+    {
+      id: "ownership",
+      title: "Content and ownership",
+      list: [
+        { term: "Your content", text: "You keep ownership of the data, files and content you give us. You allow us to store and use them as needed to provide the services." },
+        { term: "Our products", text: "We, or our licensors, keep ownership of our products, website, brand and existing code. While your service is active you may use them for your organisation’s own work." },
+        { term: "Custom work", text: "Ownership of software we build for you is set out in the quotation or contract for that project." }
+      ]
+    },
+    {
+      id: "privacy",
+      title: "Personal data",
+      paras: [
+        "Our privacy policy explains how we handle personal data.",
+        "If you put other people’s personal data into our services, such as employees, students, patients, tenants or SMS recipients, you are responsible for having the right to do so. We handle that data on your instructions, to provide the service to you."
+      ]
+    },
+    {
+      id: "third-parties",
+      title: "Services from other companies",
+      paras: ["Some services depend on other companies, such as mobile networks, M-Pesa, domain registrars, and email and cloud providers. Their own terms may apply, and we are not responsible for failures that are outside our reasonable control."]
+    },
+    {
+      id: "suspension",
+      title: "Suspending or ending the service",
+      paras: [
+        "You may stop using our services and ask us to close your account at any time.",
+        "We may suspend or close an account that seriously or repeatedly breaks these terms, puts others at risk, or must be closed by law. We will give notice first where we reasonably can.",
+        "Before a service ends, ask us for a copy of any data you need. Afterwards we handle remaining personal data as described in the privacy policy."
+      ]
+    },
+    {
+      id: "liability",
+      title: "Our responsibility to you",
+      paras: [
+        "We will provide our services with reasonable care and skill. As far as the law allows, we make no other promises about them that are not written in these terms or in an agreement with you.",
+        "As far as the law allows, we are not liable for lost profits, lost business or other indirect losses, and our total liability for a claim is limited to the amount you paid us for the affected service in the 12 months before the claim arose.",
+        "Nothing in these terms limits liability, or removes consumer rights, where the law does not allow it."
+      ]
+    },
+    {
+      id: "changes",
+      title: "Changes to these terms",
+      paras: ["We may update these terms. The date at the top shows the latest version. If a change significantly affects you, we will tell account holders by email or in the portal before it takes effect."]
+    },
+    {
+      id: "law",
+      title: "Law and disputes",
+      paras: ["Please contact us first, so that we can try to settle the matter directly. These terms are governed by the laws of Kenya, and the courts of Kenya will decide any dispute that we cannot settle."]
+    }
+  ]
+
+template
+  <LegalPage heading="Terms of service" intro="The rules for using our website, client portal and services, and what you can expect from us." updated="{{ updated }}" sections="{{ sections }}" otherHref="/privacy" otherLabel="Read the privacy policy" />

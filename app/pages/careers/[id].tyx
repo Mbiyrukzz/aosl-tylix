@@ -148,6 +148,7 @@ template
 {{/if}}
         </div>
         <button type="submit" class="tx-btn tx-btn-primary tx-btn-block" disabled="{{ sending }}">{{ sending ? "Sending…" : "Send application" }} <IconSend /></button>
+        <p class="tx-hint">We use your details and CV to consider you for a role. See our <a href="/privacy" target="_blank" rel="noopener" class="tx-link">privacy policy</a>.</p>
       </form>
 {{/if}}
     </aside>

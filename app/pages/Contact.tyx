@@ -144,6 +144,7 @@ template
 {{#if fieldError("message")}}<p class="tx-error">{{ fieldError("message") }}</p>{{/if}}
         </div>
         <button type="submit" class="tx-btn tx-btn-primary tx-btn-lg w-full sm:w-auto" disabled="{{ sending }}">{{ sending ? "Sending…" : "Send message" }} <IconSend /></button>
+        <p class="tx-hint">We use these details to answer you. See our <a href="/privacy" class="tx-link">privacy policy</a>.</p>
       </form>
 {{/if}}
     </div>

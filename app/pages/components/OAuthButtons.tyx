@@ -66,5 +66,6 @@ template
         GitHub
       </a>
     </div>
+    <p class="mt-3 text-xs text-muted text-center">If you continue with Google or GitHub, you agree to the <a href="/terms" target="_blank" rel="noopener" class="tx-link">terms</a>. See our <a href="/privacy" target="_blank" rel="noopener" class="tx-link">privacy policy</a>.</p>
     <div class="tx-or">or</div>
   </div>
